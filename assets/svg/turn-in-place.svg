@@ -1,0 +1,21 @@
+<svg style="background:#f7f9fc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Turn In Place — turn">
+<g transform="translate(100 119.51315466383019) scale(1.45 1.45) translate(0 0.7604059656000306)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<line x1="0.00" y1="0.76" x2="-0.56" y2="20.75" stroke="#94a3b8" stroke-width="8.5"/>
+<line x1="-0.56" y1="20.75" x2="-10.73" y2="37.97" stroke="#94a3b8" stroke-width="7.5"/>
+<line x1="-10.73" y1="37.97" x2="-2.55" y2="41.72" stroke="#94a3b8" stroke-width="5.5"/>
+<line x1="12.62" y1="-38.33" x2="7.21" y2="-22.21" stroke="#94a3b8" stroke-width="6"/>
+<line x1="7.21" y1="-22.21" x2="13.46" y2="-8.58" stroke="#94a3b8" stroke-width="5.5"/>
+<line x1="13.46" y1="-8.58" x2="14.89" y2="-3.78" stroke="#94a3b8" stroke-width="4.5"/>
+<line x1="0.00" y1="0.76" x2="1.54" y2="-5.04" stroke="#0f172a" stroke-width="10"/>
+<line x1="1.54" y1="-5.04" x2="8.66" y2="-25.85" stroke="#0f172a" stroke-width="10"/>
+<line x1="8.66" y1="-25.85" x2="16.04" y2="-42.27" stroke="#0f172a" stroke-width="11"/>
+<line x1="16.04" y1="-42.27" x2="18.25" y2="-46.76" stroke="#0f172a" stroke-width="7"/>
+<circle cx="21.73" cy="-58.24" r="8.5" fill="#0f172a" stroke="none"/>
+<line x1="18.25" y1="-46.76" x2="21.73" y2="-58.24" stroke="#0f172a" stroke-width="6"/>
+<line x1="0.00" y1="0.76" x2="-4.15" y2="20.33" stroke="#0f172a" stroke-width="8.5"/>
+<line x1="-4.15" y1="20.33" x2="-18.81" y2="33.92" stroke="#0f172a" stroke-width="7.5"/>
+<line x1="-18.81" y1="33.92" x2="-12.56" y2="40.40" stroke="#0f172a" stroke-width="5.5"/>
+<line x1="15.36" y1="-37.10" x2="11.50" y2="-20.54" stroke="#0f172a" stroke-width="6"/>
+<line x1="11.50" y1="-20.54" x2="22.14" y2="-9.97" stroke="#0f172a" stroke-width="5.5"/>
+<line x1="22.14" y1="-9.97" x2="26.04" y2="-6.84" stroke="#0f172a" stroke-width="4.5"/>
+</g></svg>

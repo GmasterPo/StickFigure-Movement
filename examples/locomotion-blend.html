@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StickFigure Movement — Locomotion Blend</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #080b11; color: #e7eef8; font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 16px 20px 6px; }
+  h1 { margin: 0 0 4px; font-size: 18px; }
+  header p { margin: 0; color: #93a3b8; max-width: 78ch; }
+  canvas { display: block; margin: 10px 20px; border: 1px solid #1b2534; border-radius: 12px; background: #080b11; max-width: calc(100% - 40px); }
+  .bar { display: flex; gap: 22px; align-items: center; padding: 6px 20px; flex-wrap: wrap; }
+  label { color: #93a3b8; font-size: 12px; display: flex; gap: 10px; align-items: center; }
+  input[type=range] { width: 240px; }
+  #hud { padding: 10px 20px 24px; font: 12px ui-monospace, monospace; color: #8fa3bb; }
+  .captions { display: flex; padding: 4px 20px 0; color: #6f8299; font-size: 12px; }
+  .captions span { flex: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Procedural vs blended keyframes</h1>
+  <p>
+    Left: <code>ProceduralLocomotion</code> generating the gait live and advancing its phase by distance travelled, so the feet never
+    skate. Right: the exported <code>walk</code> and <code>run</code> clips crossfaded by speed. Same rig, same timing — pick
+    whichever fits your pipeline.
+  </p>
+</header>
+<div class="captions"><span>Procedural (continuous)</span><span>Keyframes (walk ⇄ run blend)</span></div>
+<canvas id="stage"></canvas>
+<div class="bar">
+  <label>speed <input id="speed" type="range" min="0" max="340" step="2" value="90" /><span id="speedLabel"></span></label>
+  <label>stride <input id="stride" type="range" min="44" max="90" step="1" value="62" /><span id="strideLabel"></span></label>
+</div>
+<div id="hud"></div>
+
+<script type="module">
+import { AnimationClip, CanvasRenderer, ProceduralLocomotion, blendPoses } from '../vendor/stickfigure-engine.mjs';
+
+const W = 900;
+const H = 400;
+const GROUND = 330;
+const SCALE = 2.3;
+
+const canvas = document.getElementById('stage');
+const renderer = new CanvasRenderer(canvas, { style: { stroke: '#f1f5f9', farStroke: '#64748b' } });
+renderer.resize(W, H);
+
+const loco = new ProceduralLocomotion({ strideLength: 62 });
+const walk = AnimationClip.fromJSON(await (await fetch('../animations/walk.json')).json());
+const run = AnimationClip.fromJSON(await (await fetch('../animations/run.json')).json());
+
+const speedEl = document.getElementById('speed');
+const strideEl = document.getElementById('stride');
+const speedLabel = document.getElementById('speedLabel');
+const strideLabel = document.getElementById('strideLabel');
+const hud = document.getElementById('hud');
+
+let phase = 0;
+let clock = 0;
+let last = performance.now();
+
+function drawGround(ctx) {
+  ctx.strokeStyle = '#1c2636';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(40, GROUND);
+  ctx.lineTo(W - 40, GROUND);
+  ctx.stroke();
+}
+
+function frame(now) {
+  const dt = Math.min(0.04, (now - last) / 1000);
+  last = now;
+  clock += dt;
+
+  const speed = Number(speedEl.value);
+  const stride = Number(strideEl.value);
+  loco.strideLength = stride;
+  loco.update(dt, { speed, grounded: true });
+
+  // Keyframe side: advance the gait by distance, then crossfade walk → run.
+  phase = (phase + (speed * dt) / stride) % 1;
+  const runBlend = Math.min(1, Math.max(0, (speed - stride * 0.55) / (stride * 0.9)));
+  const blendTime = runBlend > 0.001 ? phase * run.duration : phase * walk.duration;
+  const blended = speed < 4
+    ? { root: { x: 0, y: 0, rot: 0 }, rotations: loco.pose.rotations }
+    : blendPoses(walk.sample(phase * walk.duration), run.sample(phase * run.duration), runBlend);
+
+  renderer.clear('#080b11');
+  const ctx = renderer.ctx;
+  drawGround(ctx);
+
+  renderer.draw(loco.pose, { x: W * 0.27, y: GROUND - 44 * SCALE, scale: SCALE, facing: 1 });
+  renderer.draw(speed < 4 ? { root: { x: 0, y: 0, rot: 0 }, rotations: loco.pose.rotations } : blended, {
+    x: W * 0.73,
+    y: GROUND - 44 * SCALE,
+    scale: SCALE,
+    facing: 1,
+  });
+
+  // Stride tick marks show whether the feet match the ground speed.
+  const travel = (speed * clock) % 160;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(56,189,248,0.25)';
+  for (let x = 40 - travel; x < W - 40; x += 40) {
+    ctx.beginPath();
+    ctx.moveTo(x, GROUND);
+    ctx.lineTo(x + 12, GROUND + 8);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  speedLabel.textContent = `${speed} px/s`;
+  strideLabel.textContent = `${stride} px`;
+  hud.textContent = `run blend ${runBlend.toFixed(2)} · phase ${phase.toFixed(2)} · procedural blend ${loco.blend.toFixed(2)} · clip time ${blendTime.toFixed(2)}s`;
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

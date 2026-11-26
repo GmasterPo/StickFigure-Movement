@@ -1,0 +1,1267 @@
+{
+  "format": "stickfigure-manifest",
+  "version": "1.0",
+  "generatedBy": "tools/bake-lib.mjs",
+  "generatedAt": "2026-11-26",
+  "repository": {
+    "name": "StickFigure-Movement",
+    "description": "Reusable stick-figure locomotion and platforming animation: idle, walk, run, sprint, jump, land, slide, roll, climb, wall jump, parkour, turning and direction changes, with a playable JavaScript controller.",
+    "url": "https://github.com/GmasterPo/StickFigure-Movement",
+    "keywords": [
+      "stick-figure",
+      "platformer",
+      "locomotion",
+      "animation",
+      "canvas",
+      "javascript",
+      "parkour"
+    ]
+  },
+  "license": "MIT",
+  "skeleton": "stick-humanoid",
+  "engine": {
+    "name": "StickFigure-Animation-Engine",
+    "version": "^1.0.0",
+    "url": "https://github.com/GmasterPo/StickFigure-Animation-Engine"
+  },
+  "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+  "relatedRepositories": [
+    {
+      "name": "StickFigure-Animation-Engine",
+      "role": "runtime, rig, renderers, state machine"
+    },
+    {
+      "name": "StickFigure-Combat",
+      "role": "strikes, reactions and combat runtime"
+    },
+    {
+      "name": "StickFigure-Physics",
+      "role": "ragdoll and knockback simulation"
+    }
+  ],
+  "bake": {
+    "fps": 20,
+    "cell": 128,
+    "scale": 0.7,
+    "originX": 64,
+    "originY": 82
+  },
+  "stats": {
+    "animations": 21,
+    "totalDuration": 15.42,
+    "byAction": {
+      "idle": 1,
+      "walk": 2,
+      "run": 1,
+      "sprint": 1,
+      "turn": 1,
+      "skid": 1,
+      "crouch": 1,
+      "jump": 3,
+      "land": 2,
+      "slide": 1,
+      "roll": 1,
+      "climb": 3,
+      "wall": 2,
+      "parkour": 1
+    },
+    "byStyle": {
+      "realistic": 21
+    },
+    "byLicense": {
+      "MIT": 21
+    }
+  },
+  "tags": [
+    "absorb",
+    "aggressive",
+    "air",
+    "alternating",
+    "anticipation",
+    "backward",
+    "brake",
+    "breathing",
+    "climb-up",
+    "crouch",
+    "cycles",
+    "deceleration",
+    "default",
+    "defensive",
+    "direction-change",
+    "evade",
+    "falling",
+    "fast",
+    "fastest",
+    "flight-phase",
+    "flow",
+    "ground",
+    "hang",
+    "heavy",
+    "i-frames",
+    "impact",
+    "jump",
+    "ladder",
+    "landing",
+    "launch",
+    "ledge",
+    "long-recovery",
+    "loop",
+    "low-profile",
+    "mantle",
+    "momentum",
+    "obstacle",
+    "parkour",
+    "pivot",
+    "push-off",
+    "quick",
+    "quiet",
+    "reach",
+    "recovery",
+    "rising",
+    "roll",
+    "slide",
+    "slow",
+    "standing",
+    "stealth",
+    "stop",
+    "takeoff",
+    "tuck",
+    "vault",
+    "vertical",
+    "wall"
+  ],
+  "categories": [
+    {
+      "id": "locomotion",
+      "label": "Locomotion",
+      "description": "Idle, walk, backpedal, run, sprint, turn, skid and crouch cycles.",
+      "count": 8
+    },
+    {
+      "id": "air",
+      "label": "Jump & Land",
+      "description": "Launch, rise, fall, soft landing and hard landing.",
+      "count": 5
+    },
+    {
+      "id": "ground",
+      "label": "Ground Moves",
+      "description": "Slide and evasive roll with invulnerability windows.",
+      "count": 2
+    },
+    {
+      "id": "climb",
+      "label": "Climb & Parkour",
+      "description": "Ladder climb, wall slide, wall jump, parkour vault, ledge hang and mantle.",
+      "count": 6
+    }
+  ],
+  "atlases": {
+    "locomotion": "locomotion.json",
+    "air": "air.json",
+    "ground": "ground.json",
+    "climb": "climb.json"
+  },
+  "animations": [
+    {
+      "id": "idle",
+      "name": "Idle",
+      "action": "idle",
+      "style": "realistic",
+      "complexity": 1,
+      "duration": 2.4,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "standing",
+        "breathing",
+        "default"
+      ],
+      "description": "Relaxed standing idle with a slow breathing cycle and a subtle weight shift. Loops seamlessly and reads calm rather than frozen.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/idle.json",
+        "svg": "assets/svg/idle.svg",
+        "spritesheet": "assets/spritesheets/locomotion.png",
+        "atlas": "assets/spritesheets/locomotion.json"
+      },
+      "sheet": {
+        "group": "locomotion",
+        "frames": 49,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 1.2,
+          "name": "breath"
+        }
+      ],
+      "moves": {
+        "speed": 0,
+        "loopable": true
+      }
+    },
+    {
+      "id": "walk",
+      "name": "Walk",
+      "action": "walk",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 0.9,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "ground",
+        "slow",
+        "cycles"
+      ],
+      "description": "Full walk cycle at roughly 1.1 cycles per second: contact, down, passing and up phases with contralateral arm swing. Loops seamlessly at the contact pose.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/walk.json",
+        "svg": "assets/svg/walk.svg",
+        "spritesheet": "assets/spritesheets/locomotion.png",
+        "atlas": "assets/spritesheets/locomotion.json"
+      },
+      "sheet": {
+        "group": "locomotion",
+        "frames": 19,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0,
+          "name": "footstep-left"
+        },
+        {
+          "time": 0.45,
+          "name": "footstep-right"
+        }
+      ],
+      "moves": {
+        "speed": 78,
+        "strideLength": 62,
+        "loopable": true,
+        "gait": "walk"
+      }
+    },
+    {
+      "id": "walk-backpedal",
+      "name": "Backpedal",
+      "action": "walk",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 0.9,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "ground",
+        "backward",
+        "defensive"
+      ],
+      "description": "Reverse walk with shorter steps, an upright torso and the hands up. Reads as cautious retreat rather than a run turned around.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/walk-backpedal.json",
+        "svg": "assets/svg/walk-backpedal.svg",
+        "spritesheet": "assets/spritesheets/locomotion.png",
+        "atlas": "assets/spritesheets/locomotion.json"
+      },
+      "sheet": {
+        "group": "locomotion",
+        "frames": 19,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0,
+          "name": "footstep-right"
+        },
+        {
+          "time": 0.45,
+          "name": "footstep-left"
+        }
+      ],
+      "moves": {
+        "speed": -52,
+        "strideLength": 48,
+        "loopable": true,
+        "gait": "backpedal"
+      }
+    },
+    {
+      "id": "run",
+      "name": "Run",
+      "action": "run",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.62,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "ground",
+        "fast",
+        "flight-phase"
+      ],
+      "description": "Run cycle with a forward lean and two flight phases. Legs reach further than the walk and the arms drive at the elbows instead of swinging straight.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/run.json",
+        "svg": "assets/svg/run.svg",
+        "spritesheet": "assets/spritesheets/locomotion.png",
+        "atlas": "assets/spritesheets/locomotion.json"
+      },
+      "sheet": {
+        "group": "locomotion",
+        "frames": 13,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0,
+          "name": "footstep-left"
+        },
+        {
+          "time": 0.31,
+          "name": "footstep-right"
+        }
+      ],
+      "moves": {
+        "speed": 190,
+        "strideLength": 96,
+        "loopable": true,
+        "gait": "run"
+      }
+    },
+    {
+      "id": "sprint",
+      "name": "Sprint",
+      "action": "sprint",
+      "style": "realistic",
+      "complexity": 4,
+      "duration": 0.48,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "ground",
+        "fastest",
+        "aggressive"
+      ],
+      "description": "All-out sprint: long stride, deep forward lean, elbows at ninety degrees and a big vertical bounce. The fastest locomotion clip in the set.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/sprint.json",
+        "svg": "assets/svg/sprint.svg",
+        "spritesheet": "assets/spritesheets/locomotion.png",
+        "atlas": "assets/spritesheets/locomotion.json"
+      },
+      "sheet": {
+        "group": "locomotion",
+        "frames": 11,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0,
+          "name": "footstep-left"
+        },
+        {
+          "time": 0.24,
+          "name": "footstep-right"
+        }
+      ],
+      "moves": {
+        "speed": 290,
+        "strideLength": 136,
+        "loopable": true,
+        "gait": "sprint"
+      }
+    },
+    {
+      "id": "turn-in-place",
+      "name": "Turn In Place",
+      "action": "turn",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 0.35,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "direction-change",
+        "pivot",
+        "quick"
+      ],
+      "description": "Quick pivot on the spot: weight shifts onto the ball of the foot, the chest leads the turn and the feet re-plant. Games normally flip `facing` at the midpoint.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/turn-in-place.json",
+        "svg": "assets/svg/turn-in-place.svg",
+        "spritesheet": "assets/spritesheets/locomotion.png",
+        "atlas": "assets/spritesheets/locomotion.json"
+      },
+      "sheet": {
+        "group": "locomotion",
+        "frames": 8,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.18,
+          "name": "facing-flip"
+        }
+      ],
+      "moves": {
+        "facingChangeAt": 0.18,
+        "loopable": false
+      }
+    },
+    {
+      "id": "skid-stop",
+      "name": "Skid Stop",
+      "action": "skid",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.45,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "brake",
+        "stop",
+        "heavy",
+        "deceleration"
+      ],
+      "description": "Hard brake from a run: hips drop, the lead foot slides flat, the torso leans back and the arms come forward for balance. Excellent for readable stops.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/skid-stop.json",
+        "svg": "assets/svg/skid-stop.svg",
+        "spritesheet": "assets/spritesheets/locomotion.png",
+        "atlas": "assets/spritesheets/locomotion.json"
+      },
+      "sheet": {
+        "group": "locomotion",
+        "frames": 10,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.04,
+          "name": "skid-start"
+        },
+        {
+          "time": 0.3,
+          "name": "stopped"
+        }
+      ],
+      "moves": {
+        "speedFrom": 190,
+        "speedTo": 0,
+        "loopable": false
+      }
+    },
+    {
+      "id": "crouch-idle",
+      "name": "Crouch Idle",
+      "action": "crouch",
+      "style": "realistic",
+      "complexity": 1,
+      "duration": 1.6,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "crouch",
+        "stealth",
+        "low-profile"
+      ],
+      "description": "Crouched hold with the chest low and the hands ready. Loops with a small breathing motion and works as the base for stealth or slide recovery.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/crouch-idle.json",
+        "svg": "assets/svg/crouch-idle.svg",
+        "spritesheet": "assets/spritesheets/locomotion.png",
+        "atlas": "assets/spritesheets/locomotion.json"
+      },
+      "sheet": {
+        "group": "locomotion",
+        "frames": 33,
+        "fps": 20
+      },
+      "events": [],
+      "moves": {
+        "height": 0.55,
+        "loopable": true
+      }
+    },
+    {
+      "id": "jump-start",
+      "name": "Jump Start",
+      "action": "jump",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 0.22,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "jump",
+        "launch",
+        "takeoff",
+        "anticipation"
+      ],
+      "description": "Crouch, load and explode upward. The anticipation is only two frames long, which keeps the jump responsive while still reading as a real push-off.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/jump-start.json",
+        "svg": "assets/svg/jump-start.svg",
+        "spritesheet": "assets/spritesheets/air.png",
+        "atlas": "assets/spritesheets/air.json"
+      },
+      "sheet": {
+        "group": "air",
+        "frames": 5,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.03,
+          "name": "load"
+        },
+        {
+          "time": 0.14,
+          "name": "takeoff"
+        }
+      ],
+      "moves": {
+        "impulseY": -1,
+        "loopable": false,
+        "transitionsTo": "jump-rise"
+      }
+    },
+    {
+      "id": "jump-rise",
+      "name": "Jump Rise",
+      "action": "jump",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 0.5,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "air",
+        "rising",
+        "tuck"
+      ],
+      "description": "Rising through the air with the knees tucked and the arms up. Loops so it can be held for any jump height.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/jump-rise.json",
+        "svg": "assets/svg/jump-rise.svg",
+        "spritesheet": "assets/spritesheets/air.png",
+        "atlas": "assets/spritesheets/air.json"
+      },
+      "sheet": {
+        "group": "air",
+        "frames": 11,
+        "fps": 20
+      },
+      "events": [],
+      "moves": {
+        "loopable": true,
+        "air": true
+      }
+    },
+    {
+      "id": "jump-fall",
+      "name": "Jump Fall",
+      "action": "jump",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 0.5,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "air",
+        "falling",
+        "reach"
+      ],
+      "description": "Falling pose: legs reach for the ground, arms float out for balance and the chest stays tall. Loops until the landing clip takes over.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/jump-fall.json",
+        "svg": "assets/svg/jump-fall.svg",
+        "spritesheet": "assets/spritesheets/air.png",
+        "atlas": "assets/spritesheets/air.json"
+      },
+      "sheet": {
+        "group": "air",
+        "frames": 11,
+        "fps": 20
+      },
+      "events": [],
+      "moves": {
+        "loopable": true,
+        "air": true
+      }
+    },
+    {
+      "id": "land-soft",
+      "name": "Soft Landing",
+      "action": "land",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 0.3,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "landing",
+        "absorb",
+        "quiet",
+        "recovery"
+      ],
+      "description": "Short absorb on touchdown: knees compress, hands drop and the body recovers in a third of a second. Used for small drops and jump landings with no damage.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/land-soft.json",
+        "svg": "assets/svg/land-soft.svg",
+        "spritesheet": "assets/spritesheets/air.png",
+        "atlas": "assets/spritesheets/air.json"
+      },
+      "sheet": {
+        "group": "air",
+        "frames": 7,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0,
+          "name": "touchdown"
+        },
+        {
+          "time": 0.08,
+          "name": "absorb"
+        }
+      ],
+      "moves": {
+        "impactSpeed": 320,
+        "recovery": 0.2,
+        "loopable": false
+      }
+    },
+    {
+      "id": "land-hard",
+      "name": "Hard Landing",
+      "action": "land",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.45,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "landing",
+        "heavy",
+        "impact",
+        "long-recovery"
+      ],
+      "description": "Heavy landing from a long fall: deep crouch, one hand to the floor and a slow rise. Perfect for communicating fall damage or a big drop.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/land-hard.json",
+        "svg": "assets/svg/land-hard.svg",
+        "spritesheet": "assets/spritesheets/air.png",
+        "atlas": "assets/spritesheets/air.json"
+      },
+      "sheet": {
+        "group": "air",
+        "frames": 10,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0,
+          "name": "touchdown"
+        },
+        {
+          "time": 0.06,
+          "name": "impact"
+        },
+        {
+          "time": 0.34,
+          "name": "recover"
+        }
+      ],
+      "moves": {
+        "impactSpeed": 700,
+        "recovery": 0.36,
+        "loopable": false,
+        "damageThreshold": 900
+      }
+    },
+    {
+      "id": "slide",
+      "name": "Slide",
+      "action": "slide",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.55,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "slide",
+        "low-profile",
+        "momentum",
+        "i-frames"
+      ],
+      "description": "Baseball slide under obstacles or attacks. The lead leg extends, the trailing leg folds and the torso leans back. Momentum carries through the whole clip.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/slide.json",
+        "svg": "assets/svg/slide.svg",
+        "spritesheet": "assets/spritesheets/ground.png",
+        "atlas": "assets/spritesheets/ground.json"
+      },
+      "sheet": {
+        "group": "ground",
+        "frames": 12,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.06,
+          "name": "slide-start"
+        },
+        {
+          "time": 0.14,
+          "name": "lowest"
+        },
+        {
+          "time": 0.46,
+          "name": "slide-end"
+        }
+      ],
+      "moves": {
+        "speed": 240,
+        "height": 0.4,
+        "iFrames": [
+          0.08,
+          0.42
+        ],
+        "loopable": false,
+        "friction": 0.6
+      }
+    },
+    {
+      "id": "roll",
+      "name": "Combat Roll",
+      "action": "roll",
+      "style": "realistic",
+      "complexity": 4,
+      "duration": 0.6,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "roll",
+        "evade",
+        "i-frames",
+        "tuck"
+      ],
+      "description": "Full forward roll: tuck the chin, roll over the shoulder and come up running. Root rotation travels a full 360 degrees, so blend it on the shortest arc.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/roll.json",
+        "svg": "assets/svg/roll.svg",
+        "spritesheet": "assets/spritesheets/ground.png",
+        "atlas": "assets/spritesheets/ground.json"
+      },
+      "sheet": {
+        "group": "ground",
+        "frames": 13,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.04,
+          "name": "roll-start"
+        },
+        {
+          "time": 0.26,
+          "name": "mid-roll"
+        },
+        {
+          "time": 0.5,
+          "name": "roll-end"
+        }
+      ],
+      "moves": {
+        "speed": 260,
+        "iFrames": [
+          0.04,
+          0.4
+        ],
+        "loopable": false,
+        "wrapsRootRotation": true
+      }
+    },
+    {
+      "id": "climb",
+      "name": "Climb",
+      "action": "climb",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 1,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "vertical",
+        "ladder",
+        "alternating"
+      ],
+      "description": "Ladder climb with alternating hands and feet. The body stays close to the surface and the hips travel with each pull, so it syncs naturally with vertical movement.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/climb.json",
+        "svg": "assets/svg/climb.svg",
+        "spritesheet": "assets/spritesheets/climb.png",
+        "atlas": "assets/spritesheets/climb.json"
+      },
+      "sheet": {
+        "group": "climb",
+        "frames": 21,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0,
+          "name": "grab-right"
+        },
+        {
+          "time": 0.5,
+          "name": "grab-left"
+        }
+      ],
+      "moves": {
+        "speed": 60,
+        "loopable": true,
+        "vertical": true
+      }
+    },
+    {
+      "id": "wall-slide",
+      "name": "Wall Slide",
+      "action": "wall",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 0.5,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "wall",
+        "falling",
+        "brake"
+      ],
+      "description": "Sliding down a wall with one hand and one boot against the surface. Small bobs in the loop keep it alive while vertical speed is clamped.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/wall-slide.json",
+        "svg": "assets/svg/wall-slide.svg",
+        "spritesheet": "assets/spritesheets/climb.png",
+        "atlas": "assets/spritesheets/climb.json"
+      },
+      "sheet": {
+        "group": "climb",
+        "frames": 11,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.25,
+          "name": "scrape"
+        }
+      ],
+      "moves": {
+        "loopable": true,
+        "air": true,
+        "wallCling": true
+      }
+    },
+    {
+      "id": "wall-jump",
+      "name": "Wall Jump",
+      "action": "wall",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.4,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "wall",
+        "jump",
+        "push-off",
+        "launch"
+      ],
+      "description": "Compress against the wall, then kick off it. The body pushes away from the surface and the legs trail for a frame before tucking, which gives the jump its snap.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/wall-jump.json",
+        "svg": "assets/svg/wall-jump.svg",
+        "spritesheet": "assets/spritesheets/climb.png",
+        "atlas": "assets/spritesheets/climb.json"
+      },
+      "sheet": {
+        "group": "climb",
+        "frames": 9,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.02,
+          "name": "compress"
+        },
+        {
+          "time": 0.1,
+          "name": "push-off"
+        }
+      ],
+      "moves": {
+        "impulseX": -320,
+        "impulseY": -520,
+        "loopable": false,
+        "air": true
+      }
+    },
+    {
+      "id": "parkour-vault",
+      "name": "Parkour Vault",
+      "action": "parkour",
+      "style": "realistic",
+      "complexity": 5,
+      "duration": 0.7,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "parkour",
+        "vault",
+        "obstacle",
+        "flow"
+      ],
+      "description": "Speed vault: plant one hand on the obstacle, swing both legs to the side over it and land running. The hips rise above the hand for a frame, which is what sells the clearance.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/parkour-vault.json",
+        "svg": "assets/svg/parkour-vault.svg",
+        "spritesheet": "assets/spritesheets/climb.png",
+        "atlas": "assets/spritesheets/climb.json"
+      },
+      "sheet": {
+        "group": "climb",
+        "frames": 15,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.14,
+          "name": "hand-plant"
+        },
+        {
+          "time": 0.34,
+          "name": "clear"
+        },
+        {
+          "time": 0.58,
+          "name": "land"
+        }
+      ],
+      "moves": {
+        "speed": 260,
+        "clearance": 46,
+        "loopable": false,
+        "obstacleHeight": 40
+      }
+    },
+    {
+      "id": "ledge-hang",
+      "name": "Ledge Hang",
+      "action": "climb",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 1.4,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "loop",
+        "ledge",
+        "hang",
+        "vertical"
+      ],
+      "description": "Hanging from a ledge by both hands with the legs dangling. A slow sway in the loop keeps the weight believable without looking like a swing.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/ledge-hang.json",
+        "svg": "assets/svg/ledge-hang.svg",
+        "spritesheet": "assets/spritesheets/climb.png",
+        "atlas": "assets/spritesheets/climb.json"
+      },
+      "sheet": {
+        "group": "climb",
+        "frames": 29,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.7,
+          "name": "sway"
+        }
+      ],
+      "moves": {
+        "loopable": true,
+        "vertical": true,
+        "hang": true
+      }
+    },
+    {
+      "id": "ledge-climb",
+      "name": "Ledge Climb",
+      "action": "climb",
+      "style": "realistic",
+      "complexity": 4,
+      "duration": 0.6,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "ledge",
+        "climb-up",
+        "mantle",
+        "vertical"
+      ],
+      "description": "Mantle out of a ledge hang: pull with the arms, drive one knee onto the ledge, then push up to standing. Eighteen pixels of root rise carry the body over the edge.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/ledge-climb.json",
+        "svg": "assets/svg/ledge-climb.svg",
+        "spritesheet": "assets/spritesheets/climb.png",
+        "atlas": "assets/spritesheets/climb.json"
+      },
+      "sheet": {
+        "group": "climb",
+        "frames": 13,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.16,
+          "name": "pull"
+        },
+        {
+          "time": 0.34,
+          "name": "knee-up"
+        },
+        {
+          "time": 0.5,
+          "name": "mantle"
+        }
+      ],
+      "moves": {
+        "rise": 18,
+        "loopable": false,
+        "vertical": true
+      }
+    }
+  ]
+}

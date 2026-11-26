@@ -1,0 +1,367 @@
+{
+  "format": "stickfigure-clip",
+  "version": "1.0",
+  "id": "jump-rise",
+  "name": "Jump Rise",
+  "duration": 0.5,
+  "loop": "loop",
+  "speed": 1,
+  "ease": "easeInOutSine",
+  "meta": {
+    "action": "jump",
+    "style": "realistic",
+    "complexity": 2,
+    "tags": [
+      "loop",
+      "air",
+      "rising",
+      "tuck"
+    ],
+    "license": "MIT",
+    "source": "original-procedural",
+    "repository": "StickFigure-Movement",
+    "skeleton": "stick-humanoid"
+  },
+  "tracks": {
+    "pelvis": [
+      [
+        0,
+        0,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        0,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        0,
+        "easeInOutSine"
+      ]
+    ],
+    "spine": [
+      [
+        0,
+        -2,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        0,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        -2,
+        "easeInOutSine"
+      ]
+    ],
+    "chest": [
+      [
+        0,
+        -1,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        -1,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        -1,
+        "easeInOutSine"
+      ]
+    ],
+    "neck": [
+      [
+        0,
+        1,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        1,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        1,
+        "easeInOutSine"
+      ]
+    ],
+    "head": [
+      [
+        0,
+        8,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        6,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        8,
+        "easeInOutSine"
+      ]
+    ],
+    "upperArm.L": [
+      [
+        0,
+        -104,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        -100,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        -104,
+        "easeInOutSine"
+      ]
+    ],
+    "foreArm.L": [
+      [
+        0,
+        -36,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        -42,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        -36,
+        "easeInOutSine"
+      ]
+    ],
+    "hand.L": [
+      [
+        0,
+        4,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        4,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        4,
+        "easeInOutSine"
+      ]
+    ],
+    "upperArm.R": [
+      [
+        0,
+        -120,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        -116,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        -120,
+        "easeInOutSine"
+      ]
+    ],
+    "foreArm.R": [
+      [
+        0,
+        -30,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        -36,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        -30,
+        "easeInOutSine"
+      ]
+    ],
+    "hand.R": [
+      [
+        0,
+        -3,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        -3,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        -3,
+        "easeInOutSine"
+      ]
+    ],
+    "thigh.L": [
+      [
+        0,
+        -34,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        -28,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        -34,
+        "easeInOutSine"
+      ]
+    ],
+    "shin.L": [
+      [
+        0,
+        54,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        46,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        54,
+        "easeInOutSine"
+      ]
+    ],
+    "foot.L": [
+      [
+        0,
+        10,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        -3,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        10,
+        "easeInOutSine"
+      ]
+    ],
+    "thigh.R": [
+      [
+        0,
+        10,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        6,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        10,
+        "easeInOutSine"
+      ]
+    ],
+    "shin.R": [
+      [
+        0,
+        44,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        38,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        44,
+        "easeInOutSine"
+      ]
+    ],
+    "foot.R": [
+      [
+        0,
+        8,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        -1,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        8,
+        "easeInOutSine"
+      ]
+    ],
+    "root.x": [
+      [
+        0,
+        0,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        0,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        0,
+        "easeInOutSine"
+      ]
+    ],
+    "root.y": [
+      [
+        0,
+        0,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        -2,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        0,
+        "easeInOutSine"
+      ]
+    ],
+    "root.rot": [
+      [
+        0,
+        -2,
+        "easeInOutSine"
+      ],
+      [
+        0.25,
+        0,
+        "easeInOutSine"
+      ],
+      [
+        0.5,
+        -2,
+        "easeInOutSine"
+      ]
+    ]
+  }
+}

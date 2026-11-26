@@ -1,0 +1,21 @@
+<svg style="background:#f7f9fc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Combat Roll — roll">
+<g transform="translate(100 61.67779151501284) scale(1.45 1.45) translate(0 21.2958984375)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<line x1="0.00" y1="21.30" x2="-16.93" y2="10.64" stroke="#94a3b8" stroke-width="8.5"/>
+<line x1="-16.93" y1="10.64" x2="0.35" y2="0.58" stroke="#94a3b8" stroke-width="7.5"/>
+<line x1="0.35" y1="0.58" x2="-5.21" y2="-6.50" stroke="#94a3b8" stroke-width="5.5"/>
+<line x1="-23.07" y1="53.99" x2="-33.11" y2="40.27" stroke="#94a3b8" stroke-width="6"/>
+<line x1="-33.11" y1="40.27" x2="-34.29" y2="55.22" stroke="#94a3b8" stroke-width="5.5"/>
+<line x1="-34.29" y1="55.22" x2="-35.38" y2="60.10" stroke="#94a3b8" stroke-width="4.5"/>
+<line x1="0.00" y1="21.30" x2="-1.16" y2="27.18" stroke="#0f172a" stroke-width="10"/>
+<line x1="-1.16" y1="27.18" x2="-17.09" y2="42.35" stroke="#0f172a" stroke-width="10"/>
+<line x1="-17.09" y1="42.35" x2="-27.10" y2="57.31" stroke="#0f172a" stroke-width="11"/>
+<line x1="-27.10" y1="57.31" x2="-30.02" y2="61.37" stroke="#0f172a" stroke-width="7"/>
+<circle cx="-32.54" cy="73.10" r="8.5" fill="#0f172a" stroke="none"/>
+<line x1="-30.02" y1="61.37" x2="-32.54" y2="73.10" stroke="#0f172a" stroke-width="6"/>
+<line x1="0.00" y1="21.30" x2="-11.42" y2="4.88" stroke="#0f172a" stroke-width="8.5"/>
+<line x1="-11.42" y1="4.88" x2="7.58" y2="-1.38" stroke="#0f172a" stroke-width="7.5"/>
+<line x1="7.58" y1="-1.38" x2="4.18" y2="-9.71" stroke="#0f172a" stroke-width="5.5"/>
+<line x1="-25.57" y1="52.32" x2="-32.53" y2="36.81" stroke="#0f172a" stroke-width="6"/>
+<line x1="-32.53" y1="36.81" x2="-36.38" y2="51.31" stroke="#0f172a" stroke-width="5.5"/>
+<line x1="-36.38" y1="51.31" x2="-37.15" y2="56.25" stroke="#0f172a" stroke-width="4.5"/>
+</g></svg>

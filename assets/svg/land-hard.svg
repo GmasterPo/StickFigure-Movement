@@ -1,0 +1,21 @@
+<svg style="background:#f7f9fc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Hard Landing — land">
+<g transform="translate(100 105.12140566046779) scale(1.45 1.45) translate(0 16.992920667580176)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<line x1="0.00" y1="16.99" x2="13.89" y2="31.38" stroke="#94a3b8" stroke-width="8.5"/>
+<line x1="13.89" y1="31.38" x2="0.77" y2="46.48" stroke="#94a3b8" stroke-width="7.5"/>
+<line x1="0.77" y1="46.48" x2="8.15" y2="51.64" stroke="#94a3b8" stroke-width="5.5"/>
+<line x1="21.21" y1="-17.62" x2="17.97" y2="-0.93" stroke="#94a3b8" stroke-width="6"/>
+<line x1="17.97" y1="-0.93" x2="23.83" y2="12.88" stroke="#94a3b8" stroke-width="5.5"/>
+<line x1="23.83" y1="12.88" x2="25.13" y2="17.71" stroke="#94a3b8" stroke-width="4.5"/>
+<line x1="0.00" y1="16.99" x2="1.25" y2="11.12" stroke="#0f172a" stroke-width="10"/>
+<line x1="1.25" y1="11.12" x2="14.79" y2="-6.21" stroke="#0f172a" stroke-width="10"/>
+<line x1="14.79" y1="-6.21" x2="25.37" y2="-20.78" stroke="#0f172a" stroke-width="11"/>
+<line x1="25.37" y1="-20.78" x2="28.44" y2="-24.72" stroke="#0f172a" stroke-width="7"/>
+<circle cx="33.32" cy="-35.68" r="8.5" fill="#0f172a" stroke="none"/>
+<line x1="28.44" y1="-24.72" x2="33.32" y2="-35.68" stroke="#0f172a" stroke-width="6"/>
+<line x1="0.00" y1="16.99" x2="-16.38" y2="28.47" stroke="#0f172a" stroke-width="8.5"/>
+<line x1="-16.38" y1="28.47" x2="-31.93" y2="15.89" stroke="#0f172a" stroke-width="7.5"/>
+<line x1="-31.93" y1="15.89" x2="-37.34" y2="23.09" stroke="#0f172a" stroke-width="5.5"/>
+<line x1="23.64" y1="-15.85" x2="17.00" y2="-0.20" stroke="#0f172a" stroke-width="6"/>
+<line x1="17.00" y1="-0.20" x2="19.86" y2="14.52" stroke="#0f172a" stroke-width="5.5"/>
+<line x1="19.86" y1="14.52" x2="21.32" y2="19.30" stroke="#0f172a" stroke-width="4.5"/>
+</g></svg>

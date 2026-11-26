@@ -1,0 +1,21 @@
+<svg style="background:#f7f9fc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Climb — climb">
+<g transform="translate(100 121.3074662776636) scale(1.45 1.45) translate(0 -0.381966011250106)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<line x1="0.00" y1="-0.38" x2="6.87" y2="18.40" stroke="#94a3b8" stroke-width="8.5"/>
+<line x1="6.87" y1="18.40" x2="-3.34" y2="35.60" stroke="#94a3b8" stroke-width="7.5"/>
+<line x1="-3.34" y1="35.60" x2="4.22" y2="40.48" stroke="#94a3b8" stroke-width="5.5"/>
+<line x1="-5.11" y1="-41.09" x2="-2.63" y2="-57.91" stroke="#94a3b8" stroke-width="6"/>
+<line x1="-2.63" y1="-57.91" x2="-8.20" y2="-71.84" stroke="#94a3b8" stroke-width="5.5"/>
+<line x1="-8.20" y1="-71.84" x2="-10.43" y2="-76.31" stroke="#94a3b8" stroke-width="4.5"/>
+<line x1="0.00" y1="-0.38" x2="-0.41" y2="-6.37" stroke="#0f172a" stroke-width="10"/>
+<line x1="-0.41" y1="-6.37" x2="-2.53" y2="-28.27" stroke="#0f172a" stroke-width="10"/>
+<line x1="-2.53" y1="-28.27" x2="-4.03" y2="-46.20" stroke="#0f172a" stroke-width="11"/>
+<line x1="-4.03" y1="-46.20" x2="-4.28" y2="-51.20" stroke="#0f172a" stroke-width="7"/>
+<circle cx="-3.65" cy="-63.18" r="8.5" fill="#0f172a" stroke="none"/>
+<line x1="-4.28" y1="-51.20" x2="-3.65" y2="-63.18" stroke="#0f172a" stroke-width="6"/>
+<line x1="0.00" y1="-0.38" x2="14.56" y2="13.33" stroke="#0f172a" stroke-width="8.5"/>
+<line x1="14.56" y1="13.33" x2="0.89" y2="27.94" stroke="#0f172a" stroke-width="7.5"/>
+<line x1="0.89" y1="27.94" x2="6.77" y2="34.75" stroke="#0f172a" stroke-width="5.5"/>
+<line x1="-2.12" y1="-41.35" x2="12.84" y2="-49.43" stroke="#0f172a" stroke-width="6"/>
+<line x1="12.84" y1="-49.43" x2="6.92" y2="-63.21" stroke="#0f172a" stroke-width="5.5"/>
+<line x1="6.92" y1="-63.21" x2="4.27" y2="-67.45" stroke="#0f172a" stroke-width="4.5"/>
+</g></svg>

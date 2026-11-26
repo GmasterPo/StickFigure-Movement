@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StickFigure Movement — Platformer Demo</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #080b11; color: #e7eef8; font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 16px 20px 6px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0; color: #93a3b8; max-width: 76ch; }
+  canvas { display: block; margin: 10px 20px; border: 1px solid #1b2534; border-radius: 12px; background: #080b11; max-width: calc(100% - 40px); }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 4px 20px; color: #9fb0c7; font-size: 12px; }
+  kbd { background: #131b28; border: 1px solid #2b3a52; border-radius: 4px; padding: 1px 5px; font-size: 11px; color: #cfe0f5; }
+  #hud { padding: 10px 20px 24px; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: #8fa3bb; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Platformer controller</h1>
+  <p>
+    A playable level built from <code>PlatformLevel</code>: one-way platforms, solid walls, a ladder and two ledges. The controller
+    picks idle / walk / run / sprint / jump / fall / slide / roll / climb / wall-slide / ledge clips automatically.
+  </p>
+</header>
+<canvas id="stage"></canvas>
+<div class="controls">
+  <span><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> move</span>
+  <span><kbd>Shift</kbd> run (hold to sprint)</span>
+  <span><kbd>Space</kbd> jump / wall jump / double jump</span>
+  <span><kbd>S</kbd> slide while running, crouch otherwise</span>
+  <span><kbd>S</kbd>+<kbd>Space</kbd> roll</span>
+  <span><kbd>W</kbd> climb ladder / mantle ledge</span>
+  <span><kbd>R</kbd> respawn</span>
+</div>
+<div id="hud"></div>
+
+<script type="module">
+import { CanvasRenderer, clamp } from '../vendor/stickfigure-engine.mjs';
+import { PlatformerController, PlatformLevel, createKeyboardInput } from '../src/index.js';
+
+const W = 960;
+const H = 470;
+const GROUND_SCREEN = 360;
+const SCALE = 1.85;
+
+const canvas = document.getElementById('stage');
+const renderer = new CanvasRenderer(canvas, { style: { stroke: '#f1f5f9', farStroke: '#64748b' } });
+renderer.resize(W, H);
+
+const START = { x: -500, y: 0 };
+const level = new PlatformLevel({
+  groundY: 0,
+  platforms: [
+    { x: -380, y: -110, w: 180, h: 18 },
+    { x: -40, y: -170, w: 200, h: 18 },
+    { x: 220, y: -300, w: 150, h: 18 },
+    { x: -300, y: -330, w: 130, h: 18 },
+  ],
+  walls: [
+    { x: 330, y: -250, w: 26, h: 250 },
+    { x: -470, y: -250, w: 26, h: 250 },
+    { x: 120, y: -170, w: 20, h: 170 },
+  ],
+  ladders: [{ x: -120, y: -260, w: 38, h: 260 }],
+  ledges: [
+    { x: -40, y: -170, dir: 1 },
+    { x: 160, y: -170, dir: -1 },
+    { x: 220, y: -300, dir: 1 },
+  ],
+  bounds: { minX: -560, maxX: 560 },
+});
+
+const player = new PlatformerController({ ...START, level, maxJumps: 2 });
+const keyboard = createKeyboardInput(window);
+const camera = { x: START.x };
+
+window.addEventListener('keydown', (event) => {
+  if (event.code === 'KeyR') {
+    player.setPosition(START.x, START.y);
+    player.vy = 0;
+  }
+});
+
+function screenY(worldY) {
+  return GROUND_SCREEN + worldY;
+}
+
+function drawLevel(ctx) {
+  // ground
+  ctx.fillStyle = '#0d1420';
+  ctx.fillRect(0, GROUND_SCREEN, W, H - GROUND_SCREEN);
+  ctx.strokeStyle = '#1e2a3b';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, GROUND_SCREEN);
+  ctx.lineTo(W, GROUND_SCREEN);
+  ctx.stroke();
+
+  for (const p of level.platforms) {
+    const x = W / 2 + (p.x - camera.x);
+    const y = screenY(p.y);
+    ctx.fillStyle = '#16202e';
+    ctx.fillRect(x, y, p.w, p.h);
+    ctx.strokeStyle = '#2b3a52';
+    ctx.strokeRect(x, y, p.w, p.h);
+  }
+  for (const wall of level.walls) {
+    const x = W / 2 + (wall.x - camera.x);
+    const y = screenY(wall.y);
+    ctx.fillStyle = '#101825';
+    ctx.fillRect(x, y, wall.w, wall.h);
+    ctx.strokeStyle = '#24334a';
+    ctx.strokeRect(x, y, wall.w, wall.h);
+  }
+  for (const ladder of level.ladders) {
+    const x = W / 2 + (ladder.x - camera.x);
+    const y = screenY(ladder.y);
+    ctx.strokeStyle = '#3b5a7a';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x + 4, y);
+    ctx.lineTo(x + 4, y + ladder.h);
+    ctx.moveTo(x + ladder.w - 4, y);
+    ctx.lineTo(x + ladder.w - 4, y + ladder.h);
+    for (let rung = y + 14; rung < y + ladder.h; rung += 22) {
+      ctx.moveTo(x + 4, rung);
+      ctx.lineTo(x + ladder.w - 4, rung);
+    }
+    ctx.stroke();
+  }
+  for (const ledge of level.ledges) {
+    const x = W / 2 + (ledge.x - camera.x);
+    const y = screenY(ledge.y);
+    ctx.fillStyle = 'rgba(56,189,248,0.8)';
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+let last = performance.now();
+const hud = document.getElementById('hud');
+
+function frame(now) {
+  const dt = Math.min(0.033, (now - last) / 1000);
+  last = now;
+
+  player.update(dt, keyboard.input);
+  camera.x += (clamp(player.x, -420, 420) - camera.x) * Math.min(1, dt * 6);
+
+  renderer.clear('#080b11');
+  const ctx = renderer.ctx;
+  drawLevel(ctx);
+
+  const feetScreen = screenY(player.y);
+  const screenX = W / 2 + (player.x - camera.x);
+  renderer.draw(player.pose, {
+    x: screenX,
+    y: feetScreen - 44 * SCALE,
+    scale: SCALE,
+    facing: player.facing,
+  });
+
+  hud.textContent = [
+    `state ${player.state}`,
+    `speed ${player.speed.toFixed(0)}px/s`,
+    player.grounded ? 'grounded' : 'airborne',
+    `jumps left ${player.jumpsLeft}`,
+    player.invulnerable ? 'i-frames' : '',
+    `x ${player.x.toFixed(0)} y ${player.y.toFixed(0)}`,
+  ].filter(Boolean).join(' · ');
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+{
+  "format": "stickfigure-atlas",
+  "version": "1.0",
+  "image": "climb.png",
+  "cell": {
+    "width": 128,
+    "height": 128
+  },
+  "columns": 8,
+  "rows": 13,
+  "scale": 0.7,
+  "origin": {
+    "x": 64,
+    "y": 82
+  },
+  "license": "MIT",
+  "animations": {
+    "climb": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "fps": 20,
+      "loop": "loop",
+      "events": [
+        {
+          "frame": 0,
+          "name": "grab-right"
+        },
+        {
+          "frame": 10,
+          "name": "grab-left"
+        }
+      ]
+    },
+    "wall-slide": {
+      "frames": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "fps": 20,
+      "loop": "loop",
+      "events": [
+        {
+          "frame": 5,
+          "name": "scrape"
+        }
+      ]
+    },
+    "wall-jump": {
+      "frames": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "fps": 20,
+      "loop": "once",
+      "events": [
+        {
+          "frame": 0,
+          "name": "compress"
+        },
+        {
+          "frame": 2,
+          "name": "push-off"
+        }
+      ]
+    },
+    "parkour-vault": {
+      "frames": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "fps": 20,
+      "loop": "once",
+      "events": [
+        {
+          "frame": 3,
+          "name": "hand-plant"
+        },
+        {
+          "frame": 7,
+          "name": "clear"
+        },
+        {
+          "frame": 12,
+          "name": "land"
+        }
+      ]
+    },
+    "ledge-hang": {
+      "frames": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "fps": 20,
+      "loop": "loop",
+      "events": [
+        {
+          "frame": 14,
+          "name": "sway"
+        }
+      ]
+    },
+    "ledge-climb": {
+      "frames": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "fps": 20,
+      "loop": "once",
+      "events": [
+        {
+          "frame": 3,
+          "name": "pull"
+        },
+        {
+          "frame": 7,
+          "name": "knee-up"
+        },
+        {
+          "frame": 10,
+          "name": "mantle"
+        }
+      ]
+    }
+  }
+}
